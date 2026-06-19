@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>麻将胡了 · 简明知识库</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f3f7fc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1a2b3c;
+      line-height: 1.6;
+      padding: 1.25rem 1rem 3rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .page {
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    /* header 区域 —— 暗蓝绿背景，卡片式标题 */
+    .hero {
+      background: linear-gradient(145deg, #1b4b5a 0%, #1b5e5b 100%);
+      border-radius: 2rem 2rem 1.5rem 1.5rem;
+      padding: 2rem 1.8rem 2.2rem;
+      margin-bottom: 2.2rem;
+      color: #eaf8f0;
+      box-shadow: 0 10px 18px -6px rgba(0,40,30,0.25);
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    .hero .sub {
+      margin-top: 0.6rem;
+      font-size: 1.05rem;
+      opacity: 0.88;
+      border-left: 4px solid #50c8b0;
+      padding-left: 1rem;
+      max-width: 80%;
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 1.6rem 1.2rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .hero .sub { max-width: 100%; }
+    }
+
+    /* 网格卡片布局 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0 1.6rem;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      padding: 1.5rem 1.2rem 1.4rem;
+      box-shadow: 0 2px 8px rgba(0,60,40,0.05);
+      border: 1px solid #dce9e6;
+      transition: box-shadow 0.2s ease, transform 0.1s ease;
+    }
+    .card:hover {
+      box-shadow: 0 6px 16px rgba(0,80,60,0.10);
+      transform: translateY(-2px);
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: #11554e;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .card h3::before {
+      content: "▹";
+      color: #289b8b;
+      font-weight: 700;
+      margin-right: 0.2rem;
+    }
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: #2d4050;
+    }
+    .card ul {
+      padding-left: 1.2rem;
+      list-style: square;
+      margin: 0.3rem 0 0;
+    }
+    .card ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* 段落与分割区 */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 1.8rem 0 0.8rem;
+      color: #174d4a;
+      border-bottom: 2px solid #c0ded9;
+      padding-bottom: 0.25rem;
+      display: inline-block;
+    }
+    .info-block {
+      background: #eaf3f0;
+      border-radius: 1.25rem;
+      padding: 1.4rem 1.5rem;
+      margin: 1.2rem 0;
+      border-left: 5px solid #289b8b;
+    }
+    .info-block p {
+      margin-bottom: 0.5rem;
+    }
+    .info-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 链接样式 —— 蓝绿色点缀 */
+    a {
+      color: #0d6e62;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1.5px dotted #7dc4b6;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    a:hover {
+      color: #0b4d44;
+      border-bottom-color: #0b4d44;
+    }
+    .btn-highlight {
+      display: inline-block;
+      background: #1c7e71;
+      color: #ffffff;
+      padding: 0.35rem 1rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      border-bottom: none;
+      margin-left: 0.2rem;
+      transition: background 0.18s;
+    }
+    .btn-highlight:hover {
+      background: #0f5f54;
+      color: #ffffff;
+      border-bottom: none;
+    }
+
+    /* FAQ 简要卡片 */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin: 1rem 0 1.8rem;
+    }
+    .faq-item {
+      background: white;
+      padding: 0.9rem 1rem;
+      border-radius: 0.9rem;
+      border: 1px solid #d3e3df;
+      box-shadow: 0 1px 3px rgba(0,30,20,0.03);
+    }
+    .faq-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #094f48;
+      margin-bottom: 0.2rem;
+    }
+    .faq-item span {
+      font-size: 0.88rem;
+      color: #2e4b47;
+    }
+
+    /* 提醒条 */
+    .notice-strip {
+      background: #f8fcfb;
+      border-radius: 1.5rem;
+      padding: 1rem 1.3rem;
+      border: 1px solid #b2d1ca;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1rem;
+      margin: 1.2rem 0;
+      font-size: 0.95rem;
+    }
+    .notice-strip .badge {
+      background: #115e53;
+      color: #ecf9f2;
+      padding: 0.15rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: #4d6b66;
+      text-align: center;
+      border-top: 1px solid #cbdcd7;
+      padding-top: 1.2rem;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 480px) {
+      .grid { gap: 0.9rem; }
+      .card { padding: 1.2rem 1rem; }
+      .info-block { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero 简明指南 -->
+  <div class="hero">
+    <h1>麻将胡了 · 知识库</h1>
+    <div class="sub">从基础概念到场景提示，帮你快速建立信息索引。</div>
+  </div>
+
+  <!-- 网格卡片：核心信息区 -->
+  <div class="grid">
+    <div class="card">
+      <h3>背景概述</h3>
+      <p><a href="https://cn-portal-mjhu.com">麻将胡了</a> 是一个围绕麻将主题展开的信息集合，涵盖玩法思路、访问指引及常见问题。本页以目录形式提供简明索引。</p>
+    </div>
+    <div class="card">
+      <h3>内容结构</h3>
+      <ul>
+        <li>说明区 · 基础指引</li>
+        <li>提示区 · 访问与安全</li>
+        <li>相关信息区 · 场景与FAQ</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>使用场景</h3>
+      <p>适用于希望快速了解主题背景、查阅关键提醒以及获取概括性参考的用户。所有条目均保持客观描述。</p>
+    </div>
+  </div>
+
+  <!-- 说明区：简明的指南 -->
+  <div class="section-title">📘 说明区</div>
+  <div class="info-block">
+    <p><strong>指南概述</strong> — 本知识库聚焦于“麻将胡了”相关的访问路径与注意事项，不包含任何游戏策略或概率承诺。所有引用均以公开信息为基础。</p>
+    <p><strong>如何开始：</strong> 若需要查阅原始信息源，可直接通过 <a href="https://cn-portal-mjhu.com" class="btn-highlight">麻将胡了</a> 链接进入对应页面。建议在稳定的网络环境下访问。</p>
+    <p><strong>内容边界：</strong> 本页不提供账户注册、充值或任何形式的交互服务，仅作为信息索引与提醒页。</p>
+  </div>
+
+  <!-- 提示区：访问提醒 -->
+  <div class="section-title">⚡ 提示区</div>
+  <div class="notice-strip">
+    <span class="badge">注意</span>
+    <span>访问前请确认来源可靠。使用过程中留意个人设备与信息安全，避免在公用终端保留凭据。</span>
+    <span style="margin-left:auto; font-weight:400;">🔒 建议使用加密连接</span>
+  </div>
+  <div class="grid" style="margin-top:0.2rem;">
+    <div class="card" style="background:#f2faf8;">
+      <h3>访问稳定性</h3>
+      <p>部分区域可能受网络环境影响。推荐使用主流浏览器并保持更新，以获得较一致的体验。</p>
+    </div>
+    <div class="card" style="background:#f2faf8;">
+      <h3>信息核实</h3>
+      <p>遇到与主题相关的疑问时，建议对比多个来源。本页面仅提供方向性参考，不构成权威认定。</p>
+    </div>
+  </div>
+
+  <!-- 相关信息区 + FAQ 摘要 -->
+  <div class="section-title">📌 相关信息</div>
+  <div class="faq-grid">
+    <div class="faq-item"><strong>FAQ · 如何找到入口？</strong><span>可通过链接 <a href="https://cn-portal-mjhu.com">麻将胡了</a> 直接访问。若页面加载异常，请检查网络或稍后重试。</span></div>
+    <div class="faq-item"><strong>FAQ · 页面是否包含下载？</strong><span>本介绍页与目标页面均不提供任何客户端安装包，仅展示信息索引。</span></div>
+    <div class="faq-item"><strong>FAQ · 内容更新频率</strong><span>知识库内容会随主题方向迭代，但不会频繁变动基础结构。</span></div>
+    <div class="faq-item"><strong>FAQ · 链接安全性</strong><span>所有超链接均指向明确地址，用户可自行判断信任等级。</span></div>
+  </div>
+
+  <!-- 补充场景卡片 -->
+  <div class="grid" style="margin-top:0.2rem;">
+    <div class="card">
+      <h3>场景 · 快速查阅</h3>
+      <p>需要了解主题但不想面对过多冗余信息时，本页可作为轻量入口。各分区彼此独立，方便定位。</p>
+    </div>
+    <div class="card">
+      <h3>场景 · 分享参考</h3>
+      <p>可将本页作为初步介绍转发给其他人，降低沟通成本。所有陈述保持中立，不含诱导性用语。</p>
+    </div>
+  </div>
+
+  <!-- 一个额外的提醒条，再次嵌入链接（符合要求：自然嵌入句子） -->
+  <div class="notice-strip" style="background:#fff;">
+    <span>🔎 如果你尚未接触过相关主题，可以从 <a href="https://cn-portal-mjhu.com">麻将胡了</a> 这个资源开始浏览，再结合说明区的指引逐步了解。</span>
+  </div>
+
+  <div class="footer-note">
+    <span>知识库 · 仅用于信息索引 ｜ 请合理判断与使用</span>
+  </div>
+</div>
+</body>
+</html>

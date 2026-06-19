@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ggoggard82.github.io/cn-portal-mjhu-com/sitemap.xml
